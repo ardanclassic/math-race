@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0a0e27" />
+    <meta name="description" content="Math Race - Multiplayer Math Challenge Game" />
+    <title>Math Race - Multiplayer Math Game</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  </head>
+  <body>
+    <!-- Toast Container for Notifications -->
+    <div id="toastContainer" style="position: fixed; top: 1rem; right: 1rem; z-index: 9999"></div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+      <div class="login-container card">
+        <div class="logo">
+          <h1>🎮 MATH RACE</h1>
+          <p>Multiplayer Math Challenge</p>
+        </div>
+
+        <form id="loginForm" class="login-form">
+          <div class="form-group">
+            <label for="playerName">Nama Pemain</label>
+            <input
+              type="text"
+              id="playerName"
+              placeholder="Masukkan nama Anda"
+              maxlength="20"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="roomId">Kode Ruangan</label>
+            <input type="text" id="roomId" placeholder="Contoh: room123" maxlength="20" autocomplete="off" required />
+          </div>
+
+          <div class="form-group">
+            <label for="theme">Pilih Tema</label>
+            <select id="theme">
+              <option value="dark">🌙 Dark Mode</option>
+              <option value="light">☀️ Light Mode</option>
+              <option value="neon">⚡ Neon Vibes</option>
+              <option value="pastel">🌸 Pastel Dreams</option>
+              <option value="ocean">🌊 Ocean Blue</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Masuk Permainan</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Lobby Screen -->
+    <div id="lobbyScreen" class="screen">
+      <div class="lobby-container card">
+        <div class="lobby-header">
+          <h2>⏳ Menunggu Pemain...</h2>
+          <p id="roomDisplay">Ruangan: <strong></strong></p>
+        </div>
+
+        <div class="players-grid" id="playersList">
+          <!-- Player cards will be inserted here dynamically -->
+        </div>
+
+        <div class="lobby-footer">
+          <button id="readyBtn" class="btn btn-success" disabled>✓ Siap Bermain</button>
+          <button id="leaveBtn" class="btn btn-secondary">← Keluar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+      <div class="game-container">
+        <!-- Scores Bar -->
+        <div class="scores-bar">
+          <div id="scoresDisplay" class="scores-display">
+            <!-- Score items will be inserted here -->
+          </div>
+        </div>
+
+        <!-- Question Area -->
+        <div class="question-area">
+          <div class="round-info">
+            <span id="roundDisplay">Round 1/10</span>
+            <span id="timerDisplay" class="timer">30</span>
+          </div>
+
+          <div class="question-box">
+            <p id="questionText" class="question-text">Memuat soal...</p>
+          </div>
+        </div>
+
+        <!-- Options Grid -->
+        <div class="options-container" id="optionsDisplay">
+          <!-- Option buttons will be inserted here -->
+        </div>
+
+        <!-- Feedback Box -->
+        <div id="feedbackBox" class="feedback-box hidden">
+          <p id="feedbackText"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="resultsScreen" class="screen">
+      <div class="results-container card">
+        <h2>🏆 Hasil Permainan</h2>
+
+        <div id="leaderboard" class="leaderboard">
+          <!-- Leaderboard items will be inserted here -->
+        </div>
+
+        <button id="playAgainBtn" class="btn btn-primary">🔄 Main Lagi</button>
+        <button id="exitBtn" class="btn btn-secondary">🚪 Keluar</button>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/socket-client.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>

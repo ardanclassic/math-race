@@ -1,0 +1,60 @@
+{
+  "game": {
+    "maxPlayers": 4,
+    "minPlayers": 2,
+    "totalRounds": 10,
+    "timerDuration": 30,
+    "maxScore": 3000
+  },
+  "ui": {
+    "defaultTheme": "dark",
+    "animationSpeed": 300,
+    "transitionDuration": 500,
+    "countdownFontSize": 48,
+    "questionFontSize": 24,
+    "optionFontSize": 18
+  },
+  "difficulty": {
+    "progression": {
+      "rounds_1_3": {
+        "minDifficulty": 1,
+        "maxDifficulty": 2,
+        "label": "Mudah"
+      },
+      "rounds_4_6": {
+        "minDifficulty": 2,
+        "maxDifficulty": 3,
+        "label": "Sedang"
+      },
+      "rounds_7_9": {
+        "minDifficulty": 3,
+        "maxDifficulty": 4,
+        "label": "Sulit"
+      },
+      "round_10": {
+        "minDifficulty": 4,
+        "maxDifficulty": 5,
+        "label": "Sangat Sulit"
+      }
+    }
+  },
+  "scoring": {
+    "basePoints": 100,
+    "speedBonusPerSecond": 3,
+    "maxBonus": 90,
+    "wrongAnswerPenalty": 0
+  },
+  "animation": {
+    "countdownScale": 1.5,
+    "correctAnswerScale": 1.1,
+    "wrongAnswerShake": 5,
+    "celebrationDuration": 1000
+  },
+  "features": {
+    "soundEnabled": true,
+    "animationsEnabled": true,
+    "vibrationEnabled": true,
+    "leaderboardAnimated": true,
+    "particleEffects": true
+  }
+}

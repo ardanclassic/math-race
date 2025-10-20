@@ -1,0 +1,452 @@
+[
+  {
+    "id": "q1",
+    "category": "penjumlahan",
+    "difficulty": 1,
+    "question": "5 + 3 = ?",
+    "options": ["6", "8", "10", "12"],
+    "correctAnswer": "8",
+    "points": 10
+  },
+  {
+    "id": "q2",
+    "category": "penjumlahan",
+    "difficulty": 1,
+    "question": "7 + 4 = ?",
+    "options": ["10", "11", "12", "13"],
+    "correctAnswer": "11",
+    "points": 10
+  },
+  {
+    "id": "q3",
+    "category": "penjumlahan",
+    "difficulty": 1,
+    "question": "2 + 6 = ?",
+    "options": ["7", "8", "9", "10"],
+    "correctAnswer": "8",
+    "points": 10
+  },
+  {
+    "id": "q4",
+    "category": "pengurangan",
+    "difficulty": 1,
+    "question": "10 - 3 = ?",
+    "options": ["5", "6", "7", "8"],
+    "correctAnswer": "7",
+    "points": 10
+  },
+  {
+    "id": "q5",
+    "category": "pengurangan",
+    "difficulty": 1,
+    "question": "15 - 4 = ?",
+    "options": ["9", "10", "11", "12"],
+    "correctAnswer": "11",
+    "points": 10
+  },
+  {
+    "id": "q6",
+    "category": "perkalian",
+    "difficulty": 1,
+    "question": "3 × 4 = ?",
+    "options": ["10", "11", "12", "13"],
+    "correctAnswer": "12",
+    "points": 10
+  },
+  {
+    "id": "q7",
+    "category": "perkalian",
+    "difficulty": 1,
+    "question": "5 × 2 = ?",
+    "options": ["8", "9", "10", "11"],
+    "correctAnswer": "10",
+    "points": 10
+  },
+  {
+    "id": "q8",
+    "category": "pembagian",
+    "difficulty": 1,
+    "question": "12 ÷ 3 = ?",
+    "options": ["3", "4", "5", "6"],
+    "correctAnswer": "4",
+    "points": 10
+  },
+  {
+    "id": "q9",
+    "category": "pembagian",
+    "difficulty": 1,
+    "question": "20 ÷ 5 = ?",
+    "options": ["3", "4", "5", "6"],
+    "correctAnswer": "4",
+    "points": 10
+  },
+  {
+    "id": "q10",
+    "category": "penjumlahan",
+    "difficulty": 1,
+    "question": "8 + 9 = ?",
+    "options": ["15", "16", "17", "18"],
+    "correctAnswer": "17",
+    "points": 10
+  },
+  {
+    "id": "q11",
+    "category": "penjumlahan",
+    "difficulty": 2,
+    "question": "25 + 18 = ?",
+    "options": ["40", "42", "43", "45"],
+    "correctAnswer": "43",
+    "points": 15
+  },
+  {
+    "id": "q12",
+    "category": "penjumlahan",
+    "difficulty": 2,
+    "question": "34 + 27 = ?",
+    "options": ["59", "60", "61", "62"],
+    "correctAnswer": "61",
+    "points": 15
+  },
+  {
+    "id": "q13",
+    "category": "pengurangan",
+    "difficulty": 2,
+    "question": "45 - 17 = ?",
+    "options": ["26", "27", "28", "29"],
+    "correctAnswer": "28",
+    "points": 15
+  },
+  {
+    "id": "q14",
+    "category": "pengurangan",
+    "difficulty": 2,
+    "question": "50 - 23 = ?",
+    "options": ["25", "26", "27", "28"],
+    "correctAnswer": "27",
+    "points": 15
+  },
+  {
+    "id": "q15",
+    "category": "perkalian",
+    "difficulty": 2,
+    "question": "7 × 6 = ?",
+    "options": ["40", "41", "42", "43"],
+    "correctAnswer": "42",
+    "points": 15
+  },
+  {
+    "id": "q16",
+    "category": "perkalian",
+    "difficulty": 2,
+    "question": "8 × 5 = ?",
+    "options": ["38", "39", "40", "41"],
+    "correctAnswer": "40",
+    "points": 15
+  },
+  {
+    "id": "q17",
+    "category": "perkalian",
+    "difficulty": 2,
+    "question": "9 × 4 = ?",
+    "options": ["33", "34", "35", "36"],
+    "correctAnswer": "36",
+    "points": 15
+  },
+  {
+    "id": "q18",
+    "category": "pembagian",
+    "difficulty": 2,
+    "question": "36 ÷ 6 = ?",
+    "options": ["5", "6", "7", "8"],
+    "correctAnswer": "6",
+    "points": 15
+  },
+  {
+    "id": "q19",
+    "category": "pembagian",
+    "difficulty": 2,
+    "question": "48 ÷ 8 = ?",
+    "options": ["5", "6", "7", "8"],
+    "correctAnswer": "6",
+    "points": 15
+  },
+  {
+    "id": "q20",
+    "category": "mixed",
+    "difficulty": 2,
+    "question": "12 + 8 - 5 = ?",
+    "options": ["13", "14", "15", "16"],
+    "correctAnswer": "15",
+    "points": 15
+  },
+  {
+    "id": "q21",
+    "category": "perkalian",
+    "difficulty": 3,
+    "question": "12 × 7 = ?",
+    "options": ["82", "83", "84", "85"],
+    "correctAnswer": "84",
+    "points": 20
+  },
+  {
+    "id": "q22",
+    "category": "perkalian",
+    "difficulty": 3,
+    "question": "15 × 6 = ?",
+    "options": ["88", "89", "90", "91"],
+    "correctAnswer": "90",
+    "points": 20
+  },
+  {
+    "id": "q23",
+    "category": "pembagian",
+    "difficulty": 3,
+    "question": "72 ÷ 9 = ?",
+    "options": ["7", "8", "9", "10"],
+    "correctAnswer": "8",
+    "points": 20
+  },
+  {
+    "id": "q24",
+    "category": "pembagian",
+    "difficulty": 3,
+    "question": "84 ÷ 7 = ?",
+    "options": ["11", "12", "13", "14"],
+    "correctAnswer": "12",
+    "points": 20
+  },
+  {
+    "id": "q25",
+    "category": "mixed",
+    "difficulty": 3,
+    "question": "(20 + 10) ÷ 2 = ?",
+    "options": ["13", "14", "15", "16"],
+    "correctAnswer": "15",
+    "points": 20
+  },
+  {
+    "id": "q26",
+    "category": "mixed",
+    "difficulty": 3,
+    "question": "5 × 8 - 10 = ?",
+    "options": ["25", "30", "35", "40"],
+    "correctAnswer": "30",
+    "points": 20
+  },
+  {
+    "id": "q27",
+    "category": "mixed",
+    "difficulty": 3,
+    "question": "100 - 25 - 15 = ?",
+    "options": ["55", "60", "65", "70"],
+    "correctAnswer": "60",
+    "points": 20
+  },
+  {
+    "id": "q28",
+    "category": "mixed",
+    "difficulty": 3,
+    "question": "6 × 7 + 8 = ?",
+    "options": ["48", "49", "50", "51"],
+    "correctAnswer": "50",
+    "points": 20
+  },
+  {
+    "id": "q29",
+    "category": "perkalian",
+    "difficulty": 3,
+    "question": "13 × 9 = ?",
+    "options": ["115", "116", "117", "118"],
+    "correctAnswer": "117",
+    "points": 20
+  },
+  {
+    "id": "q30",
+    "category": "pembagian",
+    "difficulty": 3,
+    "question": "144 ÷ 12 = ?",
+    "options": ["11", "12", "13", "14"],
+    "correctAnswer": "12",
+    "points": 20
+  },
+  {
+    "id": "q31",
+    "category": "perkalian",
+    "difficulty": 4,
+    "question": "18 × 12 = ?",
+    "options": ["210", "215", "216", "220"],
+    "correctAnswer": "216",
+    "points": 25
+  },
+  {
+    "id": "q32",
+    "category": "perkalian",
+    "difficulty": 4,
+    "question": "23 × 14 = ?",
+    "options": ["320", "321", "322", "323"],
+    "correctAnswer": "322",
+    "points": 25
+  },
+  {
+    "id": "q33",
+    "category": "pembagian",
+    "difficulty": 4,
+    "question": "256 ÷ 16 = ?",
+    "options": ["14", "15", "16", "17"],
+    "correctAnswer": "16",
+    "points": 25
+  },
+  {
+    "id": "q34",
+    "category": "pembagian",
+    "difficulty": 4,
+    "question": "312 ÷ 24 = ?",
+    "options": ["12", "13", "14", "15"],
+    "correctAnswer": "13",
+    "points": 25
+  },
+  {
+    "id": "q35",
+    "category": "mixed",
+    "difficulty": 4,
+    "question": "(15 × 8) ÷ 4 = ?",
+    "options": ["28", "29", "30", "31"],
+    "correctAnswer": "30",
+    "points": 25
+  },
+  {
+    "id": "q36",
+    "category": "mixed",
+    "difficulty": 4,
+    "question": "120 ÷ 6 + 25 = ?",
+    "options": ["40", "42", "45", "48"],
+    "correctAnswer": "45",
+    "points": 25
+  },
+  {
+    "id": "q37",
+    "category": "mixed",
+    "difficulty": 4,
+    "question": "17 × 13 - 81 = ?",
+    "options": ["140", "141", "142", "143"],
+    "correctAnswer": "140",
+    "points": 25
+  },
+  {
+    "id": "q38",
+    "category": "mixed",
+    "difficulty": 4,
+    "question": "(144 ÷ 12) × 15 = ?",
+    "options": ["175", "176", "177", "180"],
+    "correctAnswer": "180",
+    "points": 25
+  },
+  {
+    "id": "q39",
+    "category": "perkalian",
+    "difficulty": 4,
+    "question": "25 × 16 = ?",
+    "options": ["398", "399", "400", "401"],
+    "correctAnswer": "400",
+    "points": 25
+  },
+  {
+    "id": "q40",
+    "category": "pembagian",
+    "difficulty": 4,
+    "question": "360 ÷ 15 = ?",
+    "options": ["22", "23", "24", "25"],
+    "correctAnswer": "24",
+    "points": 25
+  },
+  {
+    "id": "q41",
+    "category": "mixed",
+    "difficulty": 5,
+    "question": "(18 × 14) ÷ 6 + 12 = ?",
+    "options": ["54", "56", "58", "60"],
+    "correctAnswer": "54",
+    "points": 30
+  },
+  {
+    "id": "q42",
+    "category": "mixed",
+    "difficulty": 5,
+    "question": "(500 ÷ 20) × 8 - 50 = ?",
+    "options": ["150", "155", "160", "165"],
+    "correctAnswer": "150",
+    "points": 30
+  },
+  {
+    "id": "q43",
+    "category": "mixed",
+    "difficulty": 5,
+    "question": "27 × 19 - 143 = ?",
+    "options": ["370", "371", "372", "373"],
+    "correctAnswer": "370",
+    "points": 30
+  },
+  {
+    "id": "q44",
+    "category": "mixed",
+    "difficulty": 5,
+    "question": "(324 ÷ 18) + (15 × 12) = ?",
+    "options": ["198", "200", "202", "204"],
+    "correctAnswer": "198",
+    "points": 30
+  },
+  {
+    "id": "q45",
+    "category": "mixed",
+    "difficulty": 5,
+    "question": "31 × 23 ÷ 31 × 12 = ?",
+    "options": ["275", "276", "277", "278"],
+    "correctAnswer": "276",
+    "points": 30
+  },
+  {
+    "id": "q46",
+    "category": "perkalian",
+    "difficulty": 5,
+    "question": "32 × 27 = ?",
+    "options": ["860", "861", "862", "864"],
+    "correctAnswer": "864",
+    "points": 30
+  },
+  {
+    "id": "q47",
+    "category": "pembagian",
+    "difficulty": 5,
+    "question": "504 ÷ 21 = ?",
+    "options": ["22", "23", "24", "25"],
+    "correctAnswer": "24",
+    "points": 30
+  },
+  {
+    "id": "q48",
+    "category": "mixed",
+    "difficulty": 5,
+    "question": "(720 ÷ 24) + (18 × 20) = ?",
+    "options": ["390", "395", "400", "405"],
+    "correctAnswer": "390",
+    "points": 30
+  },
+  {
+    "id": "q49",
+    "category": "mixed",
+    "difficulty": 5,
+    "question": "45 × 22 - 280 = ?",
+    "options": ["710", "715", "720", "725"],
+    "correctAnswer": "710",
+    "points": 30
+  },
+  {
+    "id": "q50",
+    "category": "mixed",
+    "difficulty": 5,
+    "question": "(1000 ÷ 40) × 18 + 100 = ?",
+    "options": ["550", "551", "552", "553"],
+    "correctAnswer": "550",
+    "points": 30
+  }
+]
