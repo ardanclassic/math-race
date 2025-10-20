@@ -8,18 +8,22 @@ const gameLogic = require('./gameLogic');
 const app = express();
 const server = http.createServer(app);
 
-// Socket.io dengan konfigurasi untuk production
+// Socket.io dengan konfigurasi untuk Railway
 const io = socketIo(server, {
   cors: {
     origin: process.env.NODE_ENV === 'production'
-      ? [process.env.RENDER_EXTERNAL_URL || '*']
+      ? [
+        process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : '*',
+        process.env.RAILWAY_STATIC_URL || '*'
+      ]
       : "*",
     methods: ["GET", "POST"],
     credentials: true
   },
-  transports: ['websocket', 'polling'], // Fallback untuk Render
+  transports: ['websocket', 'polling'],
   pingTimeout: 60000,
-  pingInterval: 25000
+  pingInterval: 25000,
+  allowEIO3: true
 });
 
 // Middleware
@@ -27,21 +31,29 @@ app.use(cors());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json());
 
+// Trust proxy untuk Railway
+app.set('trust proxy', 1);
+
 // Store rooms and players
 const rooms = {};
 const players = {};
 
-// Health check endpoint untuk Render
+// Health check endpoint untuk Railway
 app.get('/health', (req, res) => {
   res.status(200).json({
     status: 'ok',
     timestamp: new Date().toISOString(),
     activeRooms: Object.keys(rooms).length,
-    activePlayers: Object.keys(players).length
+    activePlayers: Object.keys(players).length,
+    environment: process.env.NODE_ENV || 'development',
+    railway: {
+      domain: process.env.RAILWAY_PUBLIC_DOMAIN || 'not set',
+      staticUrl: process.env.RAILWAY_STATIC_URL || 'not set'
+    }
   });
 });
 
-// Routes
+// Root endpoint
 app.get('/', (req, res) => {
   const filePath = path.join(__dirname, 'public', 'index.html');
   res.sendFile(filePath, (err) => {
@@ -53,6 +65,18 @@ app.get('/', (req, res) => {
         <p>Error: ${err.message}</p>
       `);
     }
+  });
+});
+
+// Info endpoint
+app.get('/info', (req, res) => {
+  res.json({
+    name: 'Math Race',
+    version: '1.0.0',
+    environment: process.env.NODE_ENV || 'development',
+    activeRooms: Object.keys(rooms).length,
+    activePlayers: Object.keys(players).length,
+    uptime: process.uptime()
   });
 });
 
@@ -168,7 +192,7 @@ io.on('connection', (socket) => {
     const room = rooms[roomId];
     const player = room.players[socket.id];
 
-    if (player.answered) return; // Prevent double answer
+    if (player.answered) return;
 
     player.answered = true;
     player.currentAnswer = answer;
@@ -180,7 +204,6 @@ io.on('connection', (socket) => {
     player.score += points;
     room.scores[socket.id] = player.score;
 
-    // Emit to player
     socket.emit('answerResult', {
       isCorrect,
       points,
@@ -188,7 +211,6 @@ io.on('connection', (socket) => {
       yourAnswer: answer
     });
 
-    // Broadcast scores update
     io.to(roomId).emit('scoresUpdate', {
       scores: room.scores,
       playerAnswered: {
@@ -198,7 +220,6 @@ io.on('connection', (socket) => {
       }
     });
 
-    // Check if all players answered
     const allAnswered = Object.values(room.players).every(p => p.answered);
     if (allAnswered) {
       room.questionIndex++;
@@ -227,7 +248,6 @@ io.on('connection', (socket) => {
       remainingPlayers: Object.keys(rooms[roomId].players).length
     });
 
-    // Clean up empty room
     if (Object.keys(rooms[roomId].players).length === 0) {
       delete rooms[roomId];
     }
@@ -276,10 +296,8 @@ function startGame(roomId) {
   room.questions = gameLogic.getRandomQuestions(room.currentRound);
   room.questionIndex = 0;
 
-  // Reset player ready status
   Object.values(room.players).forEach(p => p.isReady = false);
 
-  // Send game start notification
   io.to(roomId).emit('gameStarting', {
     message: 'Game dimulai dalam 3 detik...',
     totalRounds: room.totalRounds
@@ -296,7 +314,6 @@ function nextQuestion(roomId) {
   room.currentQuestion = room.questions[room.questionIndex];
   room.startTime = Date.now();
 
-  // Reset answered status
   Object.values(room.players).forEach(p => p.answered = false);
 
   io.to(roomId).emit('questionShow', {
@@ -308,7 +325,6 @@ function nextQuestion(roomId) {
     serverTime: room.startTime
   });
 
-  // Auto end question after 30 seconds
   setTimeout(() => {
     if (room.questionIndex === room.currentQuestion.id) {
       room.questionIndex++;
@@ -327,7 +343,6 @@ function endGame(roomId) {
 
   room.gameState = 'completed';
 
-  // Rank players
   const ranked = Object.values(room.players)
     .sort((a, b) => b.score - a.score)
     .map((p, index) => ({
@@ -352,8 +367,11 @@ server.listen(PORT, HOST, () => {
   console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
   console.log(`🎮 Server ready to accept connections...`);
 
-  if (process.env.RENDER_EXTERNAL_URL) {
-    console.log(`🔗 Public URL: ${process.env.RENDER_EXTERNAL_URL}`);
+  if (process.env.RAILWAY_PUBLIC_DOMAIN) {
+    console.log(`🔗 Public URL: https://${process.env.RAILWAY_PUBLIC_DOMAIN}`);
+  }
+  if (process.env.RAILWAY_STATIC_URL) {
+    console.log(`🔗 Static URL: ${process.env.RAILWAY_STATIC_URL}`);
   }
 }).on('error', (err) => {
   if (err.code === 'EADDRINUSE') {
